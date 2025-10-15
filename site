@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Get English Home Based - Inglês Delivery</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --purple: #6b3fa0;
+            --purple-light: #8b5fbf;
+            --gold: #f4c430;
+            --gold-light: #ffd966;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--purple) 0%, var(--purple-light) 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-text {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--gold);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .btn-login-nav {
+            background: var(--gold);
+            color: var(--purple);
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, var(--purple) 0%, var(--purple-light) 100%);
+            color: white;
+            padding: 140px 2rem 80px;
+            text-align: center;
+            margin-top: 80px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--gold);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+        }
+
+        .cta-button {
+            background: var(--gold);
+            color: var(--purple);
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 40px;
+            right: 40px;
+            background-color: #25d366;
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s;
+            text-decoration: none;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            50% { box-shadow: 0 0 0 20px rgba(37, 211, 102, 0); }
+        }
+
+        .promo-section {
+            background: var(--gold);
+            padding: 3rem 2rem;
+            overflow: hidden;
+        }
+
+        .promo-slider {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .promo-slide {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .promo-slide.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        .promo-slide h2 {
+            color: var(--purple);
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .promo-slide p {
+            color: #666;
+            font-size: 1.2rem;
+        }
+
+        .promo-dots {
+            text-align: center;
+            margin-top: 1.5rem;
+        }
+
+        .dot {
+            height: 15px;
+            width: 15px;
+            margin: 0 5px;
+            background-color: rgba(255,255,255,0.5);
+            border-radius: 50%;
+            display: inline-block;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .dot.active {
+            background-color: var(--purple);
+        }
+
+        .section {
+            padding: 80px 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--purple);
+        }
+
+        .teachers-container {
+            background: #f8f9fa;
+            padding: 60px 2rem;
+        }
+
+        .teachers-scroll {
+            display: flex;
+            overflow-x: auto;
+            gap: 2rem;
+            padding: 2rem 0;
+            scroll-behavior: smooth;
+        }
+
+        .teachers-scroll::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .teachers-scroll::-webkit-scrollbar-track {
+            background: #ddd;
+            border-radius: 10px;
+        }
+
+        .teachers-scroll::-webkit-scrollbar-thumb {
+            background: var(--purple);
+            border-radius: 10px;
+        }
+
+        .teacher-card {
+            min-width: 200px;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .teacher-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .teacher-photo {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, var(--purple) 0%, var(--purple-light) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            font-size: 3rem;
+            font-weight: bold;
+        }
+
+        .teacher-info {
+            padding: 1rem;
+        }
+
+        .teacher-info h3 {
+            color: var(--purple);
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .teacher-info p {
+            color: #666;
+            font-size: 0.85rem;
+        }
+
+        .contact {
+            text-align: center;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .contact-icon {
+            font-size: 2rem;
+            color: var(--purple);
+        }
+
+        .contact-item a {
+            color: var(--purple);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .footer {
+            background: #1a1a1a;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            text-decoration: none;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="https://wa.me/5582991117818?text=Olá! Quero agendar minha aula demo!" class="whatsapp-float" target="_blank">💬</a>
+
+    <header class="header">
+        <nav class="nav-container">
+            <div class="logo-container">
+                <div class="logo-text">Get English<br><span style="font-size: 0.8rem; color: white;">Home-based</span></div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Início</a></li>
+                <li><a href="#sobre">Sobre</a></li>
+                <li><a href="#teachers">Teachers</a></li>
+                <li><a href="#contato">Contato</a></li>
+                <li><button class="btn-login-nav" onclick="alert('Área do Aluno em desenvolvimento')">🔐 Área do Aluno</button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <h1>Aprenda Inglês no Conforto da Sua Casa</h1>
+        <p>Aulas online e híbridas sem diferença das aulas presenciais, nós vamos até você!<br>
+        Grupos VIPs ou de até no máximo 5 pessoas - nosso compromisso é com a qualidade e excelência no seu desenvolvimento.</p>
+        <a href="#contato" class="cta-button">Agende Sua Aula Demo</a>
+    </section>
+
+    <section class="promo-section">
+        <div class="promo-slider">
+            <div class="promo-slide active">
+                <h2>🎉 BLACK FRIDAY</h2>
+                <p>Matricule hoje e ganhe o primeiro material GRÁTIS!</p>
+            </div>
+            
+            <div class="promo-slide">
+                <h2>💰 PROMOÇÃO DE VERÃO</h2>
+                <p>Entre na Get English até 30/01/2026 e pague valor de 2025!</p>
+            </div>
+            
+            <div class="promo-slide">
+                <h2>📅 VOCÊ SABIA?</h2>
+                <p>Na Get English você não perde aula! Cancelando com 24 horas de antecedência, suas aulas são repostas sem custo adicional.</p>
+            </div>
+            
+            <div class="promo-dots">
+                <span class="dot active" onclick="currentSlide(1)"></span>
+                <span class="dot" onclick="currentSlide(2)"></span>
+                <span class="dot" onclick="currentSlide(3)"></span>
+            </div>
+        </div>
+    </section>
+
+    <section id="sobre" class="section">
+        <h2>✨ O Sonho que Conecta o Mundo</h2>
+        <div style="max-width: 900px; margin: 0 auto; background: linear-gradient(135deg, var(--purple) 0%, var(--purple-light) 100%); padding: 3rem; border-radius: 20px; color: white; box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
+            <p style="font-size: 1.15rem; line-height: 1.9; margin-bottom: 1.5rem;">
+                A Get English Home-Based nasceu do sonho e da paixão de duas professoras — <strong style="color: var(--gold);">Gabriela Apel e Danielle Monteiro</strong> — que acreditam que o inglês pode mudar vidas.
+            </p>
+            <p style="font-size: 1.15rem; line-height: 1.9; margin-bottom: 1.5rem;">
+                Com mais de <strong style="color: var(--gold);">30 anos de experiência unidas</strong> pelo mesmo propósito, elas têm usado uma metodologia prática, humana e eficaz, voltada para o inglês falado, aquele que realmente faz diferença no dia a dia.
+            </p>
+            <p style="font-size: 1.2rem; font-weight: bold; color: var(--gold); text-align: center; margin-top: 2rem;">
+                💫 Porque falar inglês é só o começo do que você pode conquistar.
+            </p>
+        </div>
+    </section>
+
+    <section class="section" style="background: #f8f9fa;">
+        <h2>Nossa Metodologia</h2>
+        <p style="text-align: center; font-size: 1.2rem; color: #666; margin-bottom: 3rem;">
+            Focada na conversação e no seu ritmo de aprendizado
+        </p>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; max-width: 1100px; margin: 0 auto;">
+            <div style="background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); border-top: 5px solid var(--gold);">
+                <div style="font-size: 3rem; margin-bottom: 0.8rem;">🎯</div>
+                <h3 style="color: var(--purple); font-size: 1.3rem; margin-bottom: 0.8rem;">Conversação desde o 1º Dia</h3>
+                <p style="color: #666; line-height: 1.6; font-size: 0.95rem;">Metodologia própria focada no inglês falado.</p>
+            </div>
+
+            <div style="background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); border-top: 5px solid var(--gold);">
+                <div style="font-size: 3rem; margin-bottom: 0.8rem;">⏰</div>
+                <h3 style="color: var(--purple); font-size: 1.3rem; margin-bottom: 0.8rem;">Flexibilidade Total</h3>
+                <p style="color: #666; line-height: 1.6; font-size: 0.95rem;">2 horas/semana no seu horário.</p>
+            </div>
+
+            <div style="background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); border-top: 5px solid var(--gold);">
+                <div style="font-size: 3rem; margin-bottom: 0.8rem;">📊</div>
+                <h3 style="color: var(--purple); font-size: 1.3rem; margin-bottom: 0.8rem;">Seu Ritmo</h3>
+                <p style="color: #666; line-height: 1.6; font-size: 0.95rem;">Progresso individual acompanhado.</p>
+            </div>
+
+            <div style="background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); border-top: 5px solid var(--gold);">
+                <div style="font-size: 3rem; margin-bottom: 0.8rem;">📝</div>
+                <h3 style="color: var(--purple); font-size: 1.3rem; margin-bottom: 0.8rem;">Teste de Nivelamento</h3>
+                <p style="color: #666; line-height: 1.6; font-size: 0.95rem;">Comece no livro ideal para você.</p>
+            </div>
+
+            <div style="background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); border-top: 5px solid var(--gold);">
+                <div style="font-size: 3rem; margin-bottom: 0.8rem;">📜</div>
+                <h3 style="color: var(--purple); font-size: 1.3rem; margin-bottom: 0.8rem;">Certificação Oficial</h3>
+                <p style="color: #666; line-height: 1.6; font-size: 0.95rem;">Certificado reconhecido ao final.</p>
+            </div>
+
+            <div style="background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); border-top: 5px solid var(--gold);">
+                <div style="font-size: 3rem; margin-bottom: 0.8rem;">🌟</div>
+                <h3 style="color: var(--purple); font-size: 1.3rem; margin-bottom: 0.8rem;">Preparação TOEFL</h3>
+                <p style="color: #666; line-height: 1.6; font-size: 0.95rem;">Preparação completa incluída.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="teachers" class="teachers-container">
+        <h2 style="text-align: center; font-size: 2.5rem; color: var(--purple); margin-bottom: 2rem;">Nossos Teachers</h2>
+        <p style="text-align: center; color: #666; margin-bottom: 2rem;">Conheça nossa equipe de 13 professores qualificados</p>
+        
+        <div class="teachers-scroll">
+            <div class="teacher-card">
+                <div class="teacher-photo">GA</div>
+                <div class="teacher-info">
+                    <h3>Gabriela Apel</h3>
+                    <p>Co-fundadora. +15 anos de experiência.</p>
+                </div>
+            </div>
+
+            <div class="teacher-card">
+                <div class="teacher-photo">DM</div>
+                <div class="teacher-info">
+                    <h3>Danielle Monteiro</h3>
+                    <p>Co-fundadora. Expert em Business English.</p>
+                </div>
+            </div>
+
+            <div class="teacher-card">
+                <div class="teacher-photo">T3</div>
+                <div class="teacher-info">
+                    <h3>Teacher 3</h3>
+                    <p>Especialista em Kids & Teens.</p>
+                </div>
+            </div>
+
+            <div class="teacher-card">
+                <div class="teacher-photo">T4</div>
+                <div class="teacher-info">
+                    <h3>Teacher 4</h3>
+                    <p>Expert em conversação avançada.</p>
+                </div>
+            </div>
+
+            <div class="teacher-card">
+                <div class="teacher-photo">T5</div>
+                <div class="teacher-info">
+                    <h3>Teacher 5</h3>
+                    <p>Especialista em gramática.</p>
+                </div>
+            </div>
+
+            <div class="teacher-card">
+                <div class="teacher-photo">T6</div>
+                <div class="teacher-info">
+                    <h3>Teacher 6</h3>
+                    <p>Focado em Business English.</p>
+                </div>
+            </div>
+
+            <div class="teacher-card">
+                <div class="teacher-photo">T7</div>
+                <div class="teacher-info">
+                    <h3>Teacher 7</h3>
+                    <p>Expert em pronúncia.</p>
+                </div>
+            </div>
+
+            <div class="teacher-card">
+                <div class="teacher-photo">T8</div>
+                <div class="teacher-info">
+                    <h3>Teacher 8</h3>
+                    <p>Especialista em aulas online.</p>
+                </div>
+            </div>
+
+            <div class="teacher-card">
+                <div class="teacher-photo">T9</div>
+                <div class="teacher-info">
+                    <h3>Teacher 9</h3>
+                    <p>Focado em iniciantes.</p>
+                </div>
+            </div>
+
+            <div class="teacher-card">
+                <div class="teacher-photo">T10</div>
+                <div class="teacher-info">
+                    <h3>Teacher 10</h3>
+                    <p>Expert em adolescentes.</p>
+                </div>
+            </div>
+
+            <div class="teacher-card">
+                <div class="teacher-photo">T11</div>
+                <div class="teacher-info">
+                    <h3>Teacher 11</h3>
+                    <p>Inglês técnico avançado.</p>
+                </div>
+            </div>
+
+            <div class="teacher-card">
+                <div class="teacher-photo">T12</div>
+                <div class="teacher-info">
+                    <h3>Teacher 12</h3>
+                    <p>Especialista em listening.</p>
+                </div>
+            </div>
+
+            <div class="teacher-card">
+                <div class="teacher-photo">T13</div>
+                <div class="teacher-info">
+                    <h3>Teacher 13</h3>
+                    <p>Expert em reading e writing.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contato" class="section contact">
+        <h2>Entre em Contato</h2>
+        <p style="font-size: 1.2rem; margin-bottom: 2rem;">Agende sua aula demo gratuita!</p>
+        
+        <div class="contact-info">
+            <div class="contact-item">
+                <div class="contact-icon">📱</div>
+                <div>
+                    <strong>WhatsApp</strong><br>
+                    <a href="https://wa.me/5582991117818">(82) 99111-7818</a>
+                </div>
+            </div>
+            <div class="contact-item">
+                <div class="contact-icon">📧</div>
+                <div>
+                    <strong>Email</strong><br>
+                    <a href="mailto:getenglish.homebased@gmail.com">getenglish.homebased@gmail.com</a>
+                </div>
+            </div>
+        </div>
+        
+        <div style="margin-top: 3rem;">
+            <a href="https://wa.me/5582991117818?text=Olá! Quero agendar minha aula demo GRATUITA!" class="cta-button">Agende Sua Aula Demo Agora</a>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="social-links">
+            <a href="https://instagram.com/GetEnglish.Homebased" target="_blank">📸 Instagram</a>
+            <a href="https://wa.me/5582991117818" target="_blank">💬 WhatsApp</a>
+        </div>
+        <p style="margin-top: 2rem;">© 2025 Get English Home-Based - Todos os direitos reservados</p>
+        <p style="opacity: 0.8; margin-top: 0.5rem;">Metodologia PrimeWay Idiomas</p>
+    </footer>
+
+    <script>
+        let slideIndex = 1;
+        showSlides(slideIndex);
+
+        function currentSlide(n) {
+            showSlides(slideIndex = n);
+        }
+
+        function showSlides(n) {
+            let slides = document.getElementsByClassName("promo-slide");
+            let dots = document.getElementsByClassName("dot");
+            
+            if (n > slides.length) { slideIndex = 1 }
+            if (n < 1) { slideIndex = slides.length }
+            
+            for (let i = 0; i < slides.length; i++) {
+                slides[i].style.display = "none";
+            }
+            for (let i = 0; i < dots.length; i++) {
+                dots[i].className = dots[i].className.replace(" active", "");
+            }
+            
+            slides[slideIndex-1].style.display = "block";
+            dots[slideIndex-1].className += " active";
+        }
+
+        setInterval(() => {
+            slideIndex++;
+            showSlides(slideIndex);
+        }, 5000);
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
